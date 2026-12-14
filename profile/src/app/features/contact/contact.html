@@ -143,7 +143,19 @@
         </div>
       </div>
 
-      <form (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+      <form (ngSubmit)="onSubmit()" class="flex flex-col gap-4" novalidate>
+        <!-- Hidden anti-spam honeypot field -->
+        <input
+          type="text"
+          name="_honey"
+          [ngModel]="honeypot()"
+          (ngModelChange)="honeypot.set($event)"
+          class="hidden"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="flex flex-col gap-1.5">
             <label for="sender-name" class="text-label-sm text-light-muted dark:text-dark-muted">
@@ -153,10 +165,12 @@
               id="sender-name"
               name="senderName"
               type="text"
+              required
+              [disabled]="isSubmitting()"
               [ngModel]="senderName()"
               (ngModelChange)="senderName.set($event)"
               placeholder="Nguyễn Văn A / HR Recruiter"
-              class="w-full rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border px-4 py-2.5 text-body-md text-light-text dark:text-dark-text placeholder:text-light-muted dark:placeholder:text-dark-muted focus:outline-none focus:border-mint focus:ring-1 focus:ring-mint transition-colors"
+              class="w-full rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border px-4 py-2.5 text-body-md text-light-text dark:text-dark-text placeholder:text-light-muted dark:placeholder:text-dark-muted focus:outline-none focus:border-mint focus:ring-1 focus:ring-mint disabled:opacity-60 transition-colors"
             />
           </div>
           <div class="flex flex-col gap-1.5">
@@ -167,10 +181,12 @@
               id="sender-email"
               name="senderEmail"
               type="email"
+              required
+              [disabled]="isSubmitting()"
               [ngModel]="senderEmail()"
               (ngModelChange)="senderEmail.set($event)"
               placeholder="hr@company.com"
-              class="w-full rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border px-4 py-2.5 text-body-md text-light-text dark:text-dark-text placeholder:text-light-muted dark:placeholder:text-dark-muted focus:outline-none focus:border-mint focus:ring-1 focus:ring-mint transition-colors"
+              class="w-full rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border px-4 py-2.5 text-body-md text-light-text dark:text-dark-text placeholder:text-light-muted dark:placeholder:text-dark-muted focus:outline-none focus:border-mint focus:ring-1 focus:ring-mint disabled:opacity-60 transition-colors"
             />
           </div>
         </div>
@@ -183,24 +199,77 @@
             id="sender-message"
             name="senderMessage"
             rows="4"
+            required
+            [disabled]="isSubmitting()"
             [ngModel]="senderMessage()"
             (ngModelChange)="senderMessage.set($event)"
             placeholder="Chia sẻ về vị trí thực tập .NET hoặc dự án bạn muốn trao đổi..."
-            class="w-full rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border px-4 py-2.5 text-body-md text-light-text dark:text-dark-text placeholder:text-light-muted dark:placeholder:text-dark-muted focus:outline-none focus:border-mint focus:ring-1 focus:ring-mint transition-colors resize-none"
+            class="w-full rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border px-4 py-2.5 text-body-md text-light-text dark:text-dark-text placeholder:text-light-muted dark:placeholder:text-dark-muted focus:outline-none focus:border-mint focus:ring-1 focus:ring-mint disabled:opacity-60 transition-colors resize-none"
           ></textarea>
         </div>
 
+        @if (sentSuccess()) {
+          <div
+            class="flex items-start gap-2.5 px-4 py-3 rounded-lg bg-mint/10 border border-mint/40 text-body-md text-light-text dark:text-dark-text"
+          >
+            <span
+              class="material-symbols-outlined text-body-lg text-mint-dark dark:text-mint shrink-0 mt-0.5"
+              aria-hidden="true"
+            >
+              check_circle
+            </span>
+            <span>
+              Cảm ơn bạn! Tin nhắn đã được gửi tới
+              <strong class="font-semibold text-mint-dark dark:text-mint">{{ personal.email }}</strong>.
+              Tôi sẽ phản hồi sớm nhất có thể.
+            </span>
+          </div>
+        }
+
+        @if (errorMessage()) {
+          <div
+            class="flex flex-col gap-1.5 px-4 py-3 rounded-lg bg-red-500/10 border border-red-400/40 text-body-md text-red-700 dark:text-red-300"
+          >
+            <div class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-body-lg shrink-0 mt-0.5" aria-hidden="true">
+                error
+              </span>
+              <span>{{ errorMessage() }}</span>
+            </div>
+            <a
+              [href]="fallbackMailtoUrl()"
+              class="inline-flex items-center gap-1 text-label-sm text-mint-dark dark:text-mint hover:underline pl-7"
+            >
+              <span>Mở ứng dụng Email để gửi trực tiếp tới {{ personal.email }}</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">
+                arrow_outward
+              </span>
+            </a>
+          </div>
+        }
+
         <button
           type="submit"
-          class="group w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg bg-mint hover:bg-mint-hover text-on-mint font-body text-label-md uppercase tracking-wide shadow-md shadow-mint/15 hover:shadow-lg hover:shadow-mint/25 hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200 cursor-pointer"
+          [disabled]="isSubmitting()"
+          class="group w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg bg-mint hover:bg-mint-hover disabled:opacity-70 disabled:cursor-not-allowed text-on-mint font-body text-label-md uppercase tracking-wide shadow-md shadow-mint/15 hover:shadow-lg hover:shadow-mint/25 hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200 cursor-pointer"
         >
-          <span>Gửi Tin Nhắn</span>
-          <span
-            class="material-symbols-outlined text-body-lg transition-transform duration-200 group-hover:translate-x-1"
-            aria-hidden="true"
-          >
-            arrow_forward
-          </span>
+          @if (isSubmitting()) {
+            <span
+              class="material-symbols-outlined text-body-lg animate-spin"
+              aria-hidden="true"
+            >
+              progress_activity
+            </span>
+            <span>Đang gửi tin nhắn...</span>
+          } @else {
+            <span>Gửi Tin Nhắn</span>
+            <span
+              class="material-symbols-outlined text-body-lg transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            >
+              arrow_forward
+            </span>
+          }
         </button>
       </form>
     </div>
