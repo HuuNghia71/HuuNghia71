@@ -1,16 +1,20 @@
 import { Injectable, signal } from '@angular/core';
 
+export type ToastType = 'success' | 'error';
+
 @Injectable({
   providedIn: 'root',
 })
 export class ToastService {
   readonly message = signal<string>('');
+  readonly type = signal<ToastType>('success');
   readonly visible = signal<boolean>(false);
 
   private hideTimer: ReturnType<typeof setTimeout> | null = null;
 
-  show(msg: string, duration = 2600): void {
+  show(msg: string, type: ToastType = 'success', duration = 3000): void {
     this.message.set(msg);
+    this.type.set(type);
     this.visible.set(true);
 
     if (this.hideTimer) {
@@ -26,12 +30,12 @@ export class ToastService {
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(value);
-        this.show(`Đã sao chép ${label}: ${value}`);
+        this.show(`Đã sao chép ${label}: ${value}`, 'success');
         return;
       }
     } catch {
       // Fall back to showing value in toast
     }
-    this.show(`${label}: ${value}`);
+    this.show(`${label}: ${value}`, 'success');
   }
 }
