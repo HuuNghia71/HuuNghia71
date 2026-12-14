@@ -1,0 +1,135 @@
+<section id="trang-chu" class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <!-- Hero Left -->
+    <div class="lg:col-span-7 flex flex-col gap-5">
+      <span
+        appScrollReveal="fade-up"
+        [revealDelay]="0"
+        class="font-mono text-mono-sm text-mint-dark dark:text-mint tracking-wide"
+      >
+        {{ personal.greeting }}
+      </span>
+
+      <h1
+        appScrollReveal="fade-up"
+        [revealDelay]="80"
+        class="font-display text-hero-mobile md:text-hero-lg uppercase"
+      >
+        <span class="block text-light-text dark:text-dark-text">{{ personal.firstNameLine }}</span>
+        <span class="block outline-display">{{ personal.lastNameLine }}</span>
+      </h1>
+
+      <div appScrollReveal="fade-up" [revealDelay]="160" class="flex flex-col gap-1">
+        <p class="font-display text-section-md text-light-text dark:text-dark-text">
+          {{ personal.rolePrefix }}
+          <span class="text-mint-dark dark:text-mint">{{ personal.roleHighlight }}</span>
+        </p>
+        <p class="font-display text-section-md text-light-muted dark:text-dark-muted">
+          {{ personal.roleSecondary }}
+        </p>
+      </div>
+
+      <p
+        appScrollReveal="fade-up"
+        [revealDelay]="230"
+        class="text-body-lg text-light-muted dark:text-dark-muted max-w-xl text-pretty"
+      >
+        {{ personal.heroSummary }}
+      </p>
+
+      <!-- Action Buttons -->
+      <div
+        appScrollReveal="fade-up"
+        [revealDelay]="300"
+        class="flex flex-wrap items-center gap-4 pt-2"
+      >
+        <a
+          href="#du-an"
+          class="group inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-mint hover:bg-mint-hover text-on-mint font-body text-label-md shadow-md shadow-mint/15 hover:shadow-lg hover:shadow-mint/25 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200"
+        >
+          <span>Xem Dự Án</span>
+          <span
+            class="material-symbols-outlined text-body-lg transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          >
+            arrow_forward
+          </span>
+        </a>
+
+        <a
+          href="#lien-he"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border text-light-text dark:text-dark-text hover:border-mint-dark dark:hover:border-mint hover:-translate-y-0.5 active:scale-[0.98] font-body text-label-md transition-all duration-200"
+        >
+          <span>Liên Hệ Tôi</span>
+        </a>
+      </div>
+
+      <!-- Quick Social / Contact Icons -->
+      <div appScrollReveal="fade-up" [revealDelay]="370" class="flex items-center gap-3 pt-3">
+        <a
+          [href]="personal.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border text-light-muted dark:text-dark-muted hover:text-mint-dark dark:hover:text-mint hover:border-mint-dark dark:hover:border-mint hover:-translate-y-0.5 transition-all duration-200"
+        >
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">code</span>
+        </a>
+        <button
+          type="button"
+          (click)="copyEmail()"
+          aria-label="Sao chép Email"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border text-light-muted dark:text-dark-muted hover:text-mint-dark dark:hover:text-mint hover:border-mint-dark dark:hover:border-mint hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">mail</span>
+        </button>
+        <button
+          type="button"
+          (click)="copyPhone()"
+          aria-label="Sao chép Số điện thoại"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border text-light-muted dark:text-dark-muted hover:text-mint-dark dark:hover:text-mint hover:border-mint-dark dark:hover:border-mint hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">call</span>
+        </button>
+        <span class="font-mono text-mono-sm text-light-muted dark:text-dark-muted pl-2">
+          {{ personal.location }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Hero Right: Circular Portrait + Floating Badges -->
+    <div appScrollReveal="zoom-in" [revealDelay]="150" class="lg:col-span-5 flex justify-center">
+      <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center">
+        <!-- Outer Subtle Ring -->
+        <div
+          class="w-full h-full rounded-full p-2 border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hero-portrait-glow transition-transform duration-500 hover:scale-[1.02]"
+        >
+          <img
+            [src]="personal.portraitUrl"
+            [alt]="personal.portraitAlt"
+            class="w-full h-full rounded-full object-cover"
+          />
+        </div>
+
+        <!-- Floating Availability Pill -->
+        <div
+          class="animate-float-slow absolute top-6 -right-2 sm:right-0 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-light-card/95 dark:bg-dark-card/95 backdrop-blur-sm border border-light-border dark:border-dark-border shadow-lg shadow-black/15"
+        >
+          <span class="w-2 h-2 rounded-full bg-mint animate-pulse-mint" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm text-light-text dark:text-dark-text uppercase">
+            {{ personal.availabilityLabel }}
+          </span>
+        </div>
+
+        <!-- Floating Code Snippet Badge -->
+        <div
+          class="animate-float-delayed absolute bottom-4 -left-2 sm:-left-6 px-4 py-2.5 rounded-lg bg-light-card/95 dark:bg-dark-card/95 backdrop-blur-sm border border-light-border dark:border-dark-border shadow-lg shadow-black/15 font-mono text-mono-sm"
+        >
+          <span class="block text-light-muted dark:text-dark-muted">&lt;dotnet-developer&gt;</span>
+          <span class="block text-mint-dark dark:text-mint font-semibold">ideas.intoReality()</span>
+          <span class="block text-light-muted dark:text-dark-muted">&lt;/dotnet-developer&gt;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,208 @@
+<section id="lien-he" class="scroll-mt-20 max-w-6xl mx-auto px-6 py-16 flex flex-col gap-12">
+  <div appScrollReveal="fade-up" class="text-center flex flex-col items-center gap-3">
+    <h2 class="font-display text-section-lg text-light-text dark:text-dark-text">
+      Cùng <span class="text-mint-dark dark:text-mint">Kết Nối</span>
+    </h2>
+    <div class="w-12 h-0.5 bg-mint-dark dark:bg-mint rounded-full"></div>
+    <p class="text-body-md text-light-muted dark:text-dark-muted">
+      Tôi sẵn sàng trao đổi về cơ hội thực tập .NET, dự án mới hoặc hợp tác phát triển phần mềm.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <!-- Left Contact Info Card -->
+    <div
+      appScrollReveal="fade-left"
+      [revealDelay]="80"
+      class="lg:col-span-5 rounded-xl p-6 md:p-8 bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border flex flex-col gap-6"
+    >
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-mono-sm text-mint-dark dark:text-mint uppercase tracking-wider">
+          Bắt đầu trò chuyện
+        </span>
+        <h3 class="font-display text-section-md text-light-text dark:text-dark-text">
+          Liên hệ với tôi <span class="text-mint-dark dark:text-mint">ngay hôm nay.</span>
+        </h3>
+        <p class="text-body-md text-light-muted dark:text-dark-muted">
+          Kết nối qua một trong các kênh bên dưới. Tôi luôn sẵn sàng phản hồi nhanh chóng.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <button
+          type="button"
+          (click)="copyEmail()"
+          class="group p-3.5 rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border hover:border-mint-dark dark:hover:border-mint flex items-center justify-between gap-3 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span
+              class="material-symbols-outlined text-body-lg text-mint-dark dark:text-mint shrink-0"
+              aria-hidden="true"
+            >
+              mail
+            </span>
+            <div class="min-w-0">
+              <span class="block font-mono text-mono-sm text-light-muted dark:text-dark-muted">
+                EMAIL
+              </span>
+              <span class="block text-body-md text-light-text dark:text-dark-text truncate">
+                {{ personal.email }}
+              </span>
+            </div>
+          </div>
+          <span
+            class="material-symbols-outlined text-body-md text-light-muted dark:text-dark-muted group-hover:text-mint-dark dark:group-hover:text-mint shrink-0 transition-colors"
+            aria-hidden="true"
+          >
+            content_copy
+          </span>
+        </button>
+
+        <button
+          type="button"
+          (click)="copyPhone()"
+          class="group p-3.5 rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border hover:border-mint-dark dark:hover:border-mint flex items-center justify-between gap-3 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span
+              class="material-symbols-outlined text-body-lg text-mint-dark dark:text-mint shrink-0"
+              aria-hidden="true"
+            >
+              call
+            </span>
+            <div class="min-w-0">
+              <span class="block font-mono text-mono-sm text-light-muted dark:text-dark-muted">
+                ĐIỆN THOẠI
+              </span>
+              <span class="block text-body-md text-light-text dark:text-dark-text tabular-nums">
+                {{ personal.phone }}
+              </span>
+            </div>
+          </div>
+          <span
+            class="material-symbols-outlined text-body-md text-light-muted dark:text-dark-muted group-hover:text-mint-dark dark:group-hover:text-mint shrink-0 transition-colors"
+            aria-hidden="true"
+          >
+            content_copy
+          </span>
+        </button>
+
+        <a
+          [href]="personal.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group p-3.5 rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border hover:border-mint-dark dark:hover:border-mint flex items-center justify-between gap-3 transition-all duration-200 hover:-translate-y-0.5"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span
+              class="material-symbols-outlined text-body-lg text-mint-dark dark:text-mint shrink-0"
+              aria-hidden="true"
+            >
+              code
+            </span>
+            <div class="min-w-0">
+              <span class="block font-mono text-mono-sm text-light-muted dark:text-dark-muted">
+                GITHUB
+              </span>
+              <span class="block text-body-md text-light-text dark:text-dark-text truncate">
+                {{ personal.githubDisplay }}
+              </span>
+            </div>
+          </div>
+          <span
+            class="material-symbols-outlined text-body-md text-light-muted dark:text-dark-muted group-hover:text-mint-dark dark:group-hover:text-mint shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          >
+            arrow_outward
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Contact Form Card -->
+    <div
+      appScrollReveal="fade-right"
+      [revealDelay]="140"
+      class="lg:col-span-7 rounded-xl p-6 md:p-8 bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border flex flex-col gap-6"
+    >
+      <div class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border flex items-center justify-center"
+        >
+          <span class="material-symbols-outlined text-mint-dark dark:text-mint" aria-hidden="true">
+            mail
+          </span>
+        </div>
+        <div>
+          <span class="block font-mono text-mono-sm text-mint-dark dark:text-mint uppercase">
+            GỬI EMAIL
+          </span>
+          <h3 class="font-display text-card-title text-light-text dark:text-dark-text">
+            Gửi tin nhắn trực tiếp cho tôi
+          </h3>
+        </div>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="sender-name" class="text-label-sm text-light-muted dark:text-dark-muted">
+              Tên của bạn
+            </label>
+            <input
+              id="sender-name"
+              name="senderName"
+              type="text"
+              [ngModel]="senderName()"
+              (ngModelChange)="senderName.set($event)"
+              placeholder="Nguyễn Văn A / HR Recruiter"
+              class="w-full rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border px-4 py-2.5 text-body-md text-light-text dark:text-dark-text placeholder:text-light-muted dark:placeholder:text-dark-muted focus:outline-none focus:border-mint focus:ring-1 focus:ring-mint transition-colors"
+            />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="sender-email" class="text-label-sm text-light-muted dark:text-dark-muted">
+              Địa chỉ Email
+            </label>
+            <input
+              id="sender-email"
+              name="senderEmail"
+              type="email"
+              [ngModel]="senderEmail()"
+              (ngModelChange)="senderEmail.set($event)"
+              placeholder="hr@company.com"
+              class="w-full rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border px-4 py-2.5 text-body-md text-light-text dark:text-dark-text placeholder:text-light-muted dark:placeholder:text-dark-muted focus:outline-none focus:border-mint focus:ring-1 focus:ring-mint transition-colors"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="sender-message" class="text-label-sm text-light-muted dark:text-dark-muted">
+            Lời nhắn
+          </label>
+          <textarea
+            id="sender-message"
+            name="senderMessage"
+            rows="4"
+            [ngModel]="senderMessage()"
+            (ngModelChange)="senderMessage.set($event)"
+            placeholder="Chia sẻ về vị trí thực tập .NET hoặc dự án bạn muốn trao đổi..."
+            class="w-full rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border px-4 py-2.5 text-body-md text-light-text dark:text-dark-text placeholder:text-light-muted dark:placeholder:text-dark-muted focus:outline-none focus:border-mint focus:ring-1 focus:ring-mint transition-colors resize-none"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="group w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg bg-mint hover:bg-mint-hover text-on-mint font-body text-label-md uppercase tracking-wide shadow-md shadow-mint/15 hover:shadow-lg hover:shadow-mint/25 hover:-translate-y-0.5 active:scale-[0.99] transition-all duration-200 cursor-pointer"
+        >
+          <span>Gửi Tin Nhắn</span>
+          <span
+            class="material-symbols-outlined text-body-lg transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          >
+            arrow_forward
+          </span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

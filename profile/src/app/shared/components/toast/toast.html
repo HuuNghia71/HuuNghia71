@@ -1,0 +1,16 @@
+<div
+  role="status"
+  aria-live="polite"
+  class="fixed bottom-6 left-6 z-40 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-dark-card border border-mint text-dark-text text-label-sm shadow-xl shadow-black/25 transition-all duration-300"
+  [class.opacity-100]="toast.visible()"
+  [class.translate-y-0]="toast.visible()"
+  [class.pointer-events-auto]="toast.visible()"
+  [class.opacity-0]="!toast.visible()"
+  [class.translate-y-4]="!toast.visible()"
+  [class.pointer-events-none]="!toast.visible()"
+>
+  <span class="material-symbols-outlined text-body-lg text-mint" aria-hidden="true">
+    check_circle
+  </span>
+  <span>{{ toast.message() }}</span>
+</div>

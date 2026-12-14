@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Mint Accent Palette */
+  --color-mint: #2DD4BF;
+  --color-mint-hover: #14B8A6;
+  --color-mint-dark: #0F766E;
+  --color-on-mint: #06201D;
+
+  /* Dark Mode Surface & Ink */
+  --color-dark-bg: #111516;
+  --color-dark-surface: #151B1C;
+  --color-dark-card: #182022;
+  --color-dark-card-hover: #1E282A;
+  --color-dark-border: #253331;
+  --color-dark-text: #F1F5F5;
+  --color-dark-muted: #94A3A3;
+
+  /* Light Mode Surface & Ink */
+  --color-light-bg: #F4F8F8;
+  --color-light-surface: #FFFFFF;
+  --color-light-card: #FFFFFF;
+  --color-light-card-hover: #EEF5F4;
+  --color-light-border: #D1DFDD;
+  --color-light-text: #141C1B;
+  --color-light-muted: #4A5D5B;
+
+  /* Typography Families */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Be Vietnam Pro", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Typography Scale */
+  --text-hero-lg: 56px;
+  --text-hero-lg--line-height: 1.05;
+  --text-hero-lg--letter-spacing: -1.5px;
+  --text-hero-lg--font-weight: 700;
+
+  --text-hero-mobile: 36px;
+  --text-hero-mobile--line-height: 1.1;
+  --text-hero-mobile--letter-spacing: -0.75px;
+  --text-hero-mobile--font-weight: 700;
+
+  --text-section-lg: 36px;
+  --text-section-lg--line-height: 1.2;
+  --text-section-lg--letter-spacing: -0.5px;
+  --text-section-lg--font-weight: 700;
+
+  --text-section-md: 24px;
+  --text-section-md--line-height: 1.3;
+  --text-section-md--letter-spacing: -0.25px;
+  --text-section-md--font-weight: 700;
+
+  --text-card-title: 18px;
+  --text-card-title--line-height: 1.4;
+  --text-card-title--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 1.65;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 1.6;
+  --text-body-md--font-weight: 400;
+
+  --text-label-md: 14px;
+  --text-label-md--line-height: 1.4;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 1.4;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 1.5;
+  --text-mono-sm--font-weight: 400;
+}

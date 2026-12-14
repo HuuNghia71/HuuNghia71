@@ -1,0 +1,86 @@
+<section
+  id="du-an"
+  class="scroll-mt-20 border-t border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface transition-colors duration-300"
+>
+  <div class="max-w-6xl mx-auto px-6 py-16 flex flex-col gap-12">
+    <div appScrollReveal="fade-up" class="text-center flex flex-col items-center gap-3">
+      <span class="font-mono text-mono-sm text-mint-dark dark:text-mint tracking-widest uppercase">
+        ✦ PORTFOLIO
+      </span>
+      <h2 class="font-display text-section-lg text-light-text dark:text-dark-text">
+        Dự Án <span class="text-mint-dark dark:text-mint">Tiêu Biểu</span>
+      </h2>
+      <div class="w-12 h-0.5 bg-mint-dark dark:bg-mint rounded-full"></div>
+      <p class="text-body-md text-light-muted dark:text-dark-muted">
+        Một số dự án thực tế thể hiện năng lực Backend .NET, Microservice và triển khai hệ thống.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+      @for (project of projects; track project.repoName; let idx = $index) {
+        <article
+          appScrollReveal="fade-up"
+          [revealDelay]="idx * 130"
+          class="group card-interactive flex flex-col justify-between rounded-xl overflow-hidden bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border hover:border-mint-dark dark:hover:border-mint"
+        >
+          <div>
+            <div class="relative aspect-video overflow-hidden bg-dark-bg">
+              <img
+                [src]="project.imageUrl"
+                [alt]="project.imageAlt"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              />
+              <span
+                class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-dark-bg/90 backdrop-blur-sm border border-dark-border font-mono text-mono-sm text-mint"
+              >
+                {{ project.number }}
+              </span>
+            </div>
+            <div class="p-6 flex flex-col gap-3">
+              <h3 class="font-display text-card-title text-light-text dark:text-dark-text">
+                {{ project.title }}
+              </h3>
+              <div class="flex flex-wrap gap-1.5">
+                @for (tag of project.tags; track tag) {
+                  <span
+                    class="px-2.5 py-0.5 rounded bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border font-mono text-mono-sm text-mint-dark dark:text-mint"
+                  >
+                    {{ tag }}
+                  </span>
+                }
+              </div>
+              <ul class="flex flex-col gap-1.5 text-body-md text-light-muted dark:text-dark-muted pt-1">
+                @for (item of project.highlights; track item) {
+                  <li>• {{ item }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div
+            class="px-6 py-4 border-t border-light-border dark:border-dark-border flex items-center justify-between gap-2"
+          >
+            <span class="font-mono text-mono-sm text-light-muted dark:text-dark-muted truncate">
+              {{ project.repoName }}
+            </span>
+            <a
+              [href]="project.repoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-label-sm text-mint-dark dark:text-mint hover:underline shrink-0"
+            >
+              <span>GitHub</span>
+              <span
+                class="material-symbols-outlined text-body-md transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              >
+                arrow_outward
+              </span>
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

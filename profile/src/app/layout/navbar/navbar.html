@@ -1,0 +1,97 @@
+<header
+  class="sticky top-0 z-30 bg-light-bg/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-light-border dark:border-dark-border transition-colors duration-300"
+>
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+    <a
+      href="#trang-chu"
+      (click)="closeMobileMenu()"
+      class="font-display text-card-title text-light-text dark:text-dark-text tracking-tight hover:opacity-90 transition-opacity"
+    >
+      {{ brandName }}<span class="text-mint-dark dark:text-mint">.</span>
+    </a>
+
+    <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-8">
+      @for (item of navItems; track item.id) {
+        <a
+          [href]="'#' + item.id"
+          class="relative py-1 text-label-md transition-colors duration-200"
+          [class.text-light-text]="scrollSpy.activeSection() === item.id"
+          [class.dark:text-dark-text]="scrollSpy.activeSection() === item.id"
+          [class.text-light-muted]="scrollSpy.activeSection() !== item.id"
+          [class.dark:text-dark-muted]="scrollSpy.activeSection() !== item.id"
+          [class.hover:text-mint-dark]="true"
+          [class.dark:hover:text-mint]="true"
+        >
+          {{ item.label }}
+          <span
+            class="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-mint-dark dark:bg-mint origin-center transition-transform duration-300"
+            [class.scale-x-100]="scrollSpy.activeSection() === item.id"
+            [class.scale-x-0]="scrollSpy.activeSection() !== item.id"
+            aria-hidden="true"
+          ></span>
+        </a>
+      }
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <button
+        type="button"
+        (click)="theme.toggle()"
+        aria-label="Chuyển chế độ ngày đêm"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border text-label-sm text-light-text dark:text-dark-text hover:border-mint-dark dark:hover:border-mint transition-all duration-200 active:scale-95 cursor-pointer"
+      >
+        <span
+          class="material-symbols-outlined text-body-lg text-mint-dark dark:text-mint transition-transform duration-300"
+          aria-hidden="true"
+        >
+          {{ theme.isDark() ? 'light_mode' : 'dark_mode' }}
+        </span>
+        <span class="hidden sm:inline">
+          {{ theme.isDark() ? 'Chế độ Ngày' : 'Chế độ Đêm' }}
+        </span>
+      </button>
+
+      <button
+        type="button"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        aria-label="Mở menu điều hướng"
+        class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border text-light-text dark:text-dark-text hover:border-mint-dark dark:hover:border-mint transition-colors cursor-pointer"
+      >
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">
+          {{ mobileMenuOpen() ? 'close' : 'menu' }}
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  @if (mobileMenuOpen()) {
+    <nav
+      aria-label="Điều hướng di động"
+      class="md:hidden border-t border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface px-6 py-4 flex flex-col gap-3"
+    >
+      @for (item of navItems; track item.id) {
+        <a
+          [href]="'#' + item.id"
+          (click)="closeMobileMenu()"
+          class="py-1.5 text-label-md transition-colors"
+          [class.text-mint-dark]="scrollSpy.activeSection() === item.id"
+          [class.dark:text-mint]="scrollSpy.activeSection() === item.id"
+          [class.text-light-muted]="scrollSpy.activeSection() !== item.id"
+          [class.dark:text-dark-muted]="scrollSpy.activeSection() !== item.id"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+  }
+
+  <!-- Subtle Scroll Progress Indicator -->
+  <div class="h-[2px] w-full bg-transparent overflow-hidden" aria-hidden="true">
+    <div
+      class="h-full bg-gradient-to-r from-mint-dark via-mint to-mint-hover transition-[width] duration-150 ease-out"
+      [style.width.%]="scrollSpy.scrollProgress()"
+    ></div>
+  </div>
+</header>

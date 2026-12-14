@@ -1,0 +1,53 @@
+<section id="ky-nang" class="scroll-mt-20 max-w-6xl mx-auto px-6 py-16 flex flex-col gap-10">
+  <div appScrollReveal="fade-up" class="text-center flex flex-col gap-2">
+    <h2 class="font-display text-section-lg text-light-text dark:text-dark-text">
+      Kỹ Năng &amp; Công Nghệ
+    </h2>
+    <p class="text-body-md text-light-muted dark:text-dark-muted">
+      Nền tảng công nghệ Backend, Frontend và công cụ vận hành hệ thống
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    @for (skill of skills; track skill.title; let idx = $index) {
+      <div
+        appScrollReveal="fade-up"
+        [revealDelay]="(idx % 4) * 65 + (idx >= 4 ? (idx >= 8 ? 120 : 60) : 0)"
+        class="group card-interactive p-4 rounded-xl bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border hover:border-mint-dark dark:hover:border-mint flex items-center gap-4"
+      >
+        <div
+          class="w-10 h-10 rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border group-hover:border-mint-dark/50 dark:group-hover:border-mint/50 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105"
+        >
+          <span class="material-symbols-outlined text-mint-dark dark:text-mint" aria-hidden="true">
+            {{ skill.icon }}
+          </span>
+        </div>
+        <div>
+          <h3 class="font-display text-label-md text-light-text dark:text-dark-text">
+            {{ skill.title }}
+          </h3>
+          <p class="text-label-sm text-light-muted dark:text-dark-muted">{{ skill.subtitle }}</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Soft Skills Strip -->
+  <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+    @for (softSkill of softSkills; track softSkill; let idx = $index) {
+      <span
+        appScrollReveal="fade-up"
+        [revealDelay]="idx * 70"
+        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border hover:border-mint-dark dark:hover:border-mint text-label-sm text-light-muted dark:text-dark-muted transition-colors duration-200"
+      >
+        <span
+          class="material-symbols-outlined text-body-md text-mint-dark dark:text-mint"
+          aria-hidden="true"
+        >
+          task_alt
+        </span>
+        {{ softSkill }}
+      </span>
+    }
+  </div>
+</section>
