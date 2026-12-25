@@ -2,7 +2,7 @@
 
 # Nguyen Huu Nghia
 
-**.NET Backend Developer Intern** &middot; `Saigon Technology University (STU)` &middot; `Ho Chi Minh City`
+**Developer Intern** &middot; `Saigon Technology University (STU)` &middot; `Ho Chi Minh City`
 
 [![Email](https://img.shields.io/badge/nghia30052004@gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:nghia30052004@gmail.com)
 [![GitHub](https://img.shields.io/badge/HuuNghia71-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/HuuNghia71)
@@ -18,10 +18,10 @@
 
 ```console
 huunghia@stu:~$ cat about.txt
-role       : .NET Backend Developer Intern
+role       : Developer Intern
 education  : Software Engineering @ STU (Expected 12/2026)
-focus      : C#, ASP.NET Core 8.0, Microservices, SQL Server
-goal       : Grow into a professional .NET Backend Developer
+focus      : C#, ASP.NET Core 8.0, Angular, SQL Server
+goal       : Grow into a professional Developer
 strengths  : Fast learner · Problem solving · Teamwork
 ```
 
