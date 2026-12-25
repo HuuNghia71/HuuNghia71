@@ -67,5 +67,5 @@ strengths  : Fast learner · Problem solving · Teamwork
 </div>
 
 <div align="center">
-<sub>Open to .NET Backend Internship opportunities &middot; Last updated: November 2026</sub>
+<sub>Open to Internship opportunities &middot; Last updated: November 2026</sub>
 </div>
