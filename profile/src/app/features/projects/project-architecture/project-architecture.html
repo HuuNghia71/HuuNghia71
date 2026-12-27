@@ -1,0 +1,181 @@
+<div
+  class="arch-frame relative w-full overflow-hidden bg-dark-bg border-b border-dark-border select-none"
+  [class.aspect-video]="compact"
+  [class.rounded-xl]="!compact"
+  [class.border]="!compact"
+>
+  <!-- Subtle Blueprint Header Bar -->
+  <div
+    class="relative z-10 px-3.5 py-2 bg-dark-card/90 border-b border-dark-border flex items-center justify-between gap-2"
+  >
+    <div class="flex items-center gap-1.5 min-w-0">
+      <span class="w-2 h-2 rounded-full bg-mint/80 shrink-0"></span>
+      <span class="font-mono text-[11px] text-dark-muted truncate">{{ label }}</span>
+    </div>
+    @if (numberBadge) {
+      <span
+        class="px-2 py-0.5 rounded bg-dark-bg border border-dark-border font-mono text-[11px] text-mint shrink-0"
+      >
+        {{ numberBadge }}
+      </span>
+    }
+  </div>
+
+  <!-- Blueprint Canvas Area -->
+  <div class="arch-grid relative w-full h-[calc(100%-33px)] flex items-center justify-center p-2.5">
+    @switch (architectureId) {
+      @case ('cinema') {
+        <svg
+          viewBox="0 0 420 205"
+          class="w-full h-full max-h-[260px]"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Sơ đồ kiến trúc Website đặt vé xem phim AURA CINEMA"
+        >
+          <!-- Flow Lines -->
+          <path d="M 134 66 H 164" class="flow-line" />
+          <path d="M 284 52 H 310" class="flow-line" />
+          <path d="M 284 82 H 310" class="flow-line flow-line--delay" />
+          <path d="M 76 96 V 136 H 126" class="flow-line flow-line--slow" />
+          <path d="M 224 100 V 136" class="flow-line" />
+          <path d="M 358 106 V 136 H 294" class="flow-line flow-line--delay" />
+
+          <!-- Client Node -->
+          <rect x="16" y="38" width="118" height="58" rx="8" class="node-box" />
+          <text x="75" y="59" text-anchor="middle" class="node-title">Angular 21</text>
+          <text x="75" y="75" text-anchor="middle" class="node-sub">Three.js 3D · 5 DC</text>
+          <text x="75" y="88" text-anchor="middle" class="node-accent">Signals · Lazy UI</text>
+
+          <!-- Core API Node -->
+          <rect x="164" y="34" width="120" height="66" rx="8" class="node-box node-box--highlight" />
+          <text x="224" y="56" text-anchor="middle" class="node-title">ASP.NET Core 8</text>
+          <text x="224" y="72" text-anchor="middle" class="node-sub">18 Controllers</text>
+          <text x="224" y="87" text-anchor="middle" class="node-accent">Serializable Lock</text>
+
+          <!-- SQL Server Node -->
+          <rect x="310" y="24" width="96" height="44" rx="7" class="node-box" />
+          <text x="358" y="43" text-anchor="middle" class="node-title">SQL Server</text>
+          <text x="358" y="57" text-anchor="middle" class="node-sub">EF SplitQuery</text>
+
+          <!-- MoMo / OAuth Node -->
+          <rect x="310" y="76" width="96" height="44" rx="7" class="node-box" />
+          <text x="358" y="95" text-anchor="middle" class="node-title">MoMo · OAuth</text>
+          <text x="358" y="109" text-anchor="middle" class="node-sub">HMAC · IPN</text>
+
+          <!-- Realtime SignalR Bus -->
+          <rect x="38" y="136" width="344" height="46" rx="8" class="node-pill" />
+          <text x="210" y="155" text-anchor="middle" class="node-accent">
+            SignalR Hub (WebSocket) ⇄ Real-time Seat Map
+          </text>
+          <text x="210" y="172" text-anchor="middle" class="node-sub">
+            5m Seat Hold · 10s Cleanup Worker · QR E-Ticket
+          </text>
+        </svg>
+      }
+
+      @case ('pet-care') {
+        <svg
+          viewBox="0 0 420 205"
+          class="w-full h-full max-h-[260px]"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Sơ đồ kiến trúc 3 Microservices và Browser AI dịch vụ thú cưng"
+        >
+          <!-- Fan-out Connectors -->
+          <path d="M 210 56 V 68 H 74 V 80" class="flow-line" />
+          <path d="M 210 56 V 80" class="flow-line flow-line--delay" />
+          <path d="M 210 56 V 68 H 346 V 80" class="flow-line flow-line--slow" />
+          <!-- Inter-service HTTP link -->
+          <path d="M 134 108 H 150" class="flow-line" />
+          <!-- DB Connectors -->
+          <path d="M 74 136 V 154" class="flow-line flow-line--slow" />
+          <path d="M 210 136 V 154" class="flow-line" />
+          <path d="M 346 136 V 154" class="flow-line flow-line--delay" />
+
+          <!-- Frontend + Browser AI -->
+          <rect x="28" y="14" width="364" height="42" rx="8" class="node-box node-box--highlight" />
+          <text x="210" y="32" text-anchor="middle" class="node-title">
+            Angular 21 SSR + Browser AI Vision
+          </text>
+          <text x="210" y="47" text-anchor="middle" class="node-accent">
+            TensorFlow.js (COCO-SSD) · MediaPipe Pose · Tesseract OCR
+          </text>
+
+          <!-- Service 1: Auth -->
+          <rect x="16" y="80" width="118" height="56" rx="8" class="node-box" />
+          <text x="75" y="99" text-anchor="middle" class="node-title">Auth :7167</text>
+          <text x="75" y="114" text-anchor="middle" class="node-sub">JWT · BCrypt</text>
+          <text x="75" y="127" text-anchor="middle" class="node-accent">RBAC · AuditLog</text>
+
+          <!-- Service 2: Boarding -->
+          <rect x="150" y="80" width="120" height="56" rx="8" class="node-box" />
+          <text x="210" y="99" text-anchor="middle" class="node-title">Boarding :7038</text>
+          <text x="210" y="114" text-anchor="middle" class="node-sub">6 AI Behaviors</text>
+          <text x="210" y="127" text-anchor="middle" class="node-accent">MailKit Alert</text>
+
+          <!-- Service 3: ProductOrder -->
+          <rect x="286" y="80" width="118" height="56" rx="8" class="node-box" />
+          <text x="345" y="99" text-anchor="middle" class="node-title">Order :7224</text>
+          <text x="345" y="114" text-anchor="middle" class="node-sub">POS · PDFMake</text>
+          <text x="345" y="127" text-anchor="middle" class="node-accent">CODE_128 · Stock</text>
+
+          <!-- 3 Isolated DBs -->
+          <rect x="24" y="154" width="102" height="32" rx="6" class="node-pill" />
+          <text x="75" y="174" text-anchor="middle" class="node-sub">SQL · Auth_DB</text>
+
+          <rect x="158" y="154" width="104" height="32" rx="6" class="node-pill" />
+          <text x="210" y="174" text-anchor="middle" class="node-sub">SQL · Boarding</text>
+
+          <rect x="292" y="154" width="106" height="32" rx="6" class="node-pill" />
+          <text x="345" y="174" text-anchor="middle" class="node-sub">SQL · Order_DB</text>
+        </svg>
+      }
+
+      @case ('project-mgr') {
+        <svg
+          viewBox="0 0 420 205"
+          class="w-full h-full max-h-[260px]"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Sơ đồ kiến trúc Hệ thống quản lý dự án ASP.NET Core MVC"
+        >
+          <!-- Flow Lines -->
+          <path d="M 134 74 H 158" class="flow-line" />
+          <path d="M 284 74 H 310" class="flow-line flow-line--delay" />
+          <path d="M 75 106 V 140 H 126" class="flow-line flow-line--slow" />
+          <path d="M 221 110 V 140" class="flow-line" />
+
+          <!-- View Layer -->
+          <rect x="16" y="42" width="118" height="64" rx="8" class="node-box" />
+          <text x="75" y="64" text-anchor="middle" class="node-title">Razor Views</text>
+          <text x="75" y="80" text-anchor="middle" class="node-sub">Bootstrap · jQuery</text>
+          <text x="75" y="95" text-anchor="middle" class="node-accent">Dynamic Filter UI</text>
+
+          <!-- MVC Controllers -->
+          <rect x="158" y="38" width="126" height="72" rx="8" class="node-box node-box--highlight" />
+          <text x="221" y="60" text-anchor="middle" class="node-title">ASP.NET 6 MVC</text>
+          <text x="221" y="76" text-anchor="middle" class="node-sub">Dự án → Phân công</text>
+          <text x="221" y="91" text-anchor="middle" class="node-accent">LINQ · Auto Status</text>
+
+          <!-- Database -->
+          <rect x="310" y="42" width="94" height="64" rx="8" class="node-box" />
+          <text x="357" y="64" text-anchor="middle" class="node-title">SQL Server</text>
+          <text x="357" y="80" text-anchor="middle" class="node-sub">EF Core 6</text>
+          <text x="357" y="95" text-anchor="middle" class="node-accent">6 Core Tables</text>
+
+          <!-- Calendar & Deadline Engine -->
+          <rect x="38" y="140" width="344" height="44" rx="8" class="node-pill" />
+          <text x="210" y="159" text-anchor="middle" class="node-accent">
+            FullCalendar v6 (JSON API /GetEvents)
+          </text>
+          <text x="210" y="175" text-anchor="middle" class="node-sub">
+            Batch Assign · Auto On-Time / Late · Cascade Integrity
+          </text>
+        </svg>
+      }
+    }
+  </div>
+</div>

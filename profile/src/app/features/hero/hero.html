@@ -100,15 +100,27 @@
     <!-- Hero Right: Circular Portrait + Floating Badges -->
     <div appScrollReveal="zoom-in" [revealDelay]="150" class="lg:col-span-5 flex justify-center">
       <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center">
-        <!-- Outer Subtle Ring -->
+        <!-- Ambient Soft Mint Backdrop Glow -->
         <div
-          class="w-full h-full rounded-full p-2 border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hero-portrait-glow transition-transform duration-500 hover:scale-[1.02]"
+          aria-hidden="true"
+          class="pointer-events-none absolute -inset-4 rounded-full bg-radial from-mint/18 via-mint/5 to-transparent blur-2xl opacity-80 dark:opacity-100"
+        ></div>
+
+        <!-- Outer Studio Ring -->
+        <div
+          class="relative w-full h-full rounded-full p-2.5 border border-light-border dark:border-mint/30 bg-gradient-to-br from-light-surface to-light-bg dark:from-dark-card dark:to-dark-bg hero-portrait-glow transition-transform duration-500 hover:scale-[1.02]"
         >
-          <img
-            [src]="personal.portraitUrl"
-            [alt]="personal.portraitAlt"
-            class="w-full h-full rounded-full object-cover"
-          />
+          <div
+            class="relative w-full h-full rounded-full overflow-hidden ring-1 ring-light-border/70 dark:ring-mint/25 bg-light-surface dark:bg-dark-surface"
+          >
+            <img
+              [src]="personal.portraitUrl"
+              [alt]="personal.portraitAlt"
+              class="w-full h-full object-cover object-[50%_24%] scale-[1.06] brightness-[0.99] contrast-[1.03] dark:brightness-[0.88] dark:contrast-[1.08] dark:saturate-[0.94] transition-all duration-300"
+            />
+            <!-- Soft Studio Vignette Overlay to blend white edges seamlessly into Dark/Light frame -->
+            <div aria-hidden="true" class="portrait-vignette pointer-events-none absolute inset-0 rounded-full"></div>
+          </div>
         </div>
 
         <!-- Floating Availability Pill -->
@@ -125,9 +137,9 @@
         <div
           class="animate-float-delayed absolute bottom-4 -left-2 sm:-left-6 px-4 py-2.5 rounded-lg bg-light-card/95 dark:bg-dark-card/95 backdrop-blur-sm border border-light-border dark:border-dark-border shadow-lg shadow-black/15 font-mono text-mono-sm"
         >
-          <span class="block text-light-muted dark:text-dark-muted">&lt;dotnet-developer&gt;</span>
+          <span class="block text-light-muted dark:text-dark-muted">&lt;software-developer&gt;</span>
           <span class="block text-mint-dark dark:text-mint font-semibold">ideas.intoReality()</span>
-          <span class="block text-light-muted dark:text-dark-muted">&lt;/dotnet-developer&gt;</span>
+          <span class="block text-light-muted dark:text-dark-muted">&lt;/software-developer&gt;</span>
         </div>
       </div>
     </div>

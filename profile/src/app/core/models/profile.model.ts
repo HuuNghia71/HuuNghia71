@@ -42,15 +42,46 @@ export interface SkillCard {
   subtitle: string;
 }
 
+export interface ProjectRepoLink {
+  label: string;
+  url: string;
+}
+
+export type ProjectArchitectureId = 'cinema' | 'pet-care' | 'project-mgr';
+
+export interface ProjectMetric {
+  value: string;
+  label: string;
+}
+
+export interface ProjectChallenge {
+  title: string;
+  solution: string;
+}
+
+export interface ProjectScreenshot {
+  url: string;
+  caption: string;
+}
+
 export interface ProjectItem {
   number: string;
+  architectureId: ProjectArchitectureId;
+  architectureLabel: string;
   title: string;
+  subtitle: string;
   repoName: string;
-  repoUrl: string;
-  imageUrl: string;
-  imageAlt: string;
+  repos: ProjectRepoLink[];
   tags: string[];
   highlights: string[];
+  metrics: ProjectMetric[];
+  challenges: ProjectChallenge[];
+  roles: {
+    user: string[];
+    admin: string[];
+  };
+  /** Optional real screenshots captured from the running app (drop into public/images/) */
+  screenshots?: ProjectScreenshot[];
 }
 
 export interface ProfileData {

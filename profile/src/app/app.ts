@@ -9,6 +9,8 @@ import { SkillsComponent } from './features/skills/skills';
 import { FooterComponent } from './layout/footer/footer';
 import { NavbarComponent } from './layout/navbar/navbar';
 import { BackToTopComponent } from './shared/components/back-to-top/back-to-top';
+import { CircuitRailsComponent } from './shared/components/circuit-rails/circuit-rails';
+import { CursorGlowComponent } from './shared/components/cursor-glow/cursor-glow';
 import { ToastComponent } from './shared/components/toast/toast';
 
 @Component({
@@ -23,6 +25,8 @@ import { ToastComponent } from './shared/components/toast/toast';
     ContactComponent,
     FooterComponent,
     BackToTopComponent,
+    CircuitRailsComponent,
+    CursorGlowComponent,
     ToastComponent,
   ],
   templateUrl: './app.html',

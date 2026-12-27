@@ -12,7 +12,7 @@
       </h2>
       <div class="w-12 h-0.5 bg-mint-dark dark:bg-mint rounded-full"></div>
       <p class="text-body-md text-light-muted dark:text-dark-muted">
-        Một số dự án thực tế thể hiện năng lực Backend .NET, Microservice và triển khai hệ thống.
+        Kiến trúc thực tế, bài toán kỹ thuật và mã nguồn công khai trên GitHub — không dùng ảnh minh họa ảo.
       </p>
     </div>
 
@@ -24,23 +24,37 @@
           class="group card-interactive flex flex-col justify-between rounded-xl overflow-hidden bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border hover:border-mint-dark dark:hover:border-mint"
         >
           <div>
-            <div class="relative aspect-video overflow-hidden bg-dark-bg">
-              <img
-                [src]="project.imageUrl"
-                [alt]="project.imageAlt"
-                loading="lazy"
-                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            <!-- Interactive Architecture Blueprint Preview -->
+            <button
+              type="button"
+              (click)="openDetails(project)"
+              class="relative block w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-mint"
+              [attr.aria-label]="'Xem chi tiết kiến trúc dự án ' + project.title"
+            >
+              <app-project-architecture
+                [architectureId]="project.architectureId"
+                [label]="project.architectureLabel"
+                [numberBadge]="project.number"
+                [compact]="true"
               />
               <span
-                class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-dark-bg/90 backdrop-blur-sm border border-dark-border font-mono text-mono-sm text-mint"
+                class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-dark-bg/90 border border-mint/40 font-mono text-[11px] text-mint opacity-0 group-hover:opacity-100 transition-opacity duration-200"
               >
-                {{ project.number }}
+                <span>Chi tiết kỹ thuật</span>
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">open_in_full</span>
               </span>
-            </div>
+            </button>
+
             <div class="p-6 flex flex-col gap-3">
-              <h3 class="font-display text-card-title text-light-text dark:text-dark-text">
-                {{ project.title }}
-              </h3>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-display text-card-title text-light-text dark:text-dark-text">
+                  {{ project.title }}
+                </h3>
+                <p class="font-mono text-[11px] text-light-muted dark:text-dark-muted">
+                  {{ project.subtitle }}
+                </p>
+              </div>
+
               <div class="flex flex-wrap gap-1.5">
                 @for (tag of project.tags; track tag) {
                   <span
@@ -50,6 +64,7 @@
                   </span>
                 }
               </div>
+
               <ul class="flex flex-col gap-1.5 text-body-md text-light-muted dark:text-dark-muted pt-1">
                 @for (item of project.highlights; track item) {
                   <li>• {{ item }}</li>
@@ -61,26 +76,227 @@
           <div
             class="px-6 py-4 border-t border-light-border dark:border-dark-border flex items-center justify-between gap-2"
           >
-            <span class="font-mono text-mono-sm text-light-muted dark:text-dark-muted truncate">
-              {{ project.repoName }}
-            </span>
-            <a
-              [href]="project.repoUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 text-label-sm text-mint-dark dark:text-mint hover:underline shrink-0"
+            <button
+              type="button"
+              (click)="openDetails(project)"
+              class="inline-flex items-center gap-1 text-label-sm text-light-text dark:text-dark-text hover:text-mint-dark dark:hover:text-mint transition-colors cursor-pointer"
             >
-              <span>GitHub</span>
-              <span
-                class="material-symbols-outlined text-body-md transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              >
-                arrow_outward
+              <span class="material-symbols-outlined text-body-md text-mint-dark dark:text-mint" aria-hidden="true">
+                hub
               </span>
-            </a>
+              <span>Kiến trúc &amp; Chi tiết</span>
+            </button>
+
+            <div class="flex items-center gap-3 shrink-0">
+              @for (repo of project.repos; track repo.url) {
+                <a
+                  [href]="repo.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-label-sm text-mint-dark dark:text-mint hover:underline"
+                >
+                  <span>{{ repo.label }}</span>
+                  <span
+                    class="material-symbols-outlined text-body-md transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  >
+                    arrow_outward
+                  </span>
+                </a>
+              }
+            </div>
           </div>
         </article>
       }
     </div>
   </div>
 </section>
+
+<!-- Technical Case-Study Modal -->
+@if (selectedProject(); as project) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="'Chi tiết kỹ thuật ' + project.title"
+    (click)="closeDetails()"
+  >
+    <div
+      class="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-2xl p-6 sm:p-8 flex flex-col gap-6"
+      (click)="$event.stopPropagation()"
+    >
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center gap-2">
+            <span
+              class="px-2 py-0.5 rounded bg-mint/15 border border-mint/40 font-mono text-mono-sm text-mint-dark dark:text-mint"
+            >
+              PROJECT {{ project.number }}
+            </span>
+            <span class="font-mono text-mono-sm text-light-muted dark:text-dark-muted">
+              {{ project.subtitle }}
+            </span>
+          </div>
+          <h3 class="font-display text-section-md text-light-text dark:text-dark-text">
+            {{ project.title }}
+          </h3>
+        </div>
+
+        <button
+          type="button"
+          (click)="closeDetails()"
+          aria-label="Đóng cửa sổ chi tiết"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border text-light-muted dark:text-dark-muted hover:text-light-text dark:hover:text-dark-text hover:border-mint-dark dark:hover:border-mint transition-colors shrink-0 cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Optional View Switcher (auto-enables when real screenshots are added to profile.data.ts) -->
+      @if (project.screenshots && project.screenshots.length > 0) {
+        <div class="inline-flex self-start p-1 rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border">
+          <button
+            type="button"
+            (click)="activeTab.set('architecture')"
+            class="px-3.5 py-1.5 rounded-md text-label-sm transition-colors cursor-pointer"
+            [class.bg-mint]="activeTab() === 'architecture'"
+            [class.text-on-mint]="activeTab() === 'architecture'"
+            [class.text-light-muted]="activeTab() !== 'architecture'"
+            [class.dark:text-dark-muted]="activeTab() !== 'architecture'"
+          >
+            Sơ đồ kiến trúc
+          </button>
+          <button
+            type="button"
+            (click)="activeTab.set('screenshots')"
+            class="px-3.5 py-1.5 rounded-md text-label-sm transition-colors cursor-pointer"
+            [class.bg-mint]="activeTab() === 'screenshots'"
+            [class.text-on-mint]="activeTab() === 'screenshots'"
+            [class.text-light-muted]="activeTab() !== 'screenshots'"
+            [class.dark:text-dark-muted]="activeTab() !== 'screenshots'"
+          >
+            Ảnh thực tế ({{ project.screenshots.length }})
+          </button>
+        </div>
+      }
+
+      <!-- Enlarged Architecture Diagram OR Real Screenshots Gallery -->
+      @if (activeTab() === 'architecture' || !project.screenshots?.length) {
+        <app-project-architecture
+          [architectureId]="project.architectureId"
+          [label]="project.architectureLabel"
+          [numberBadge]="project.number"
+          [compact]="false"
+        />
+      } @else {
+        <div class="grid grid-cols-1 gap-4">
+          @for (shot of project.screenshots; track shot.url) {
+            <figure class="rounded-xl overflow-hidden border border-light-border dark:border-dark-border bg-dark-bg">
+              <img [src]="shot.url" [alt]="shot.caption" class="w-full h-auto object-cover" />
+              <figcaption class="px-4 py-2 text-label-sm text-light-muted dark:text-dark-muted bg-light-card dark:bg-dark-card">
+                {{ shot.caption }}
+              </figcaption>
+            </figure>
+          }
+        </div>
+      }
+
+      <!-- Verified Engineering Metrics -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        @for (metric of project.metrics; track metric.label) {
+          <div
+            class="p-4 rounded-xl bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border text-center flex flex-col gap-0.5"
+          >
+            <span class="font-display text-section-md text-mint-dark dark:text-mint tabular-nums">
+              {{ metric.value }}
+            </span>
+            <span class="text-label-sm text-light-muted dark:text-dark-muted">
+              {{ metric.label }}
+            </span>
+          </div>
+        }
+      </div>
+
+      <!-- Technical Challenges & Solutions -->
+      <div class="flex flex-col gap-3">
+        <h4 class="font-display text-card-title text-light-text dark:text-dark-text flex items-center gap-2">
+          <span class="material-symbols-outlined text-mint-dark dark:text-mint" aria-hidden="true">
+            engineering
+          </span>
+          <span>Bài toán kỹ thuật &amp; Giải pháp triển khai</span>
+        </h4>
+
+        <div class="flex flex-col gap-3">
+          @for (challenge of project.challenges; track challenge.title) {
+            <div
+              class="p-4 rounded-xl bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border flex flex-col gap-1.5"
+            >
+              <h5 class="font-display text-label-md text-light-text dark:text-dark-text">
+                {{ challenge.title }}
+              </h5>
+              <p class="text-body-md text-light-muted dark:text-dark-muted text-pretty">
+                {{ challenge.solution }}
+              </p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Role Breakdown -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div
+          class="p-4 rounded-xl bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border flex flex-col gap-2"
+        >
+          <span class="font-mono text-mono-sm text-mint-dark dark:text-mint uppercase">
+            Phía Người dùng / Khách hàng
+          </span>
+          <ul class="flex flex-col gap-1.5 text-body-md text-light-muted dark:text-dark-muted">
+            @for (item of project.roles.user; track item) {
+              <li>• {{ item }}</li>
+            }
+          </ul>
+        </div>
+        <div
+          class="p-4 rounded-xl bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border flex flex-col gap-2"
+        >
+          <span class="font-mono text-mono-sm text-mint-dark dark:text-mint uppercase">
+            Phía Quản trị / Nhân viên
+          </span>
+          <ul class="flex flex-col gap-1.5 text-body-md text-light-muted dark:text-dark-muted">
+            @for (item of project.roles.admin; track item) {
+              <li>• {{ item }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- Modal Footer Repos -->
+      <div
+        class="pt-4 border-t border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-3"
+      >
+        <div class="flex flex-wrap items-center gap-2">
+          @for (repo of project.repos; track repo.url) {
+            <a
+              [href]="repo.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-mint hover:bg-mint-hover text-on-mint font-body text-label-sm transition-colors"
+            >
+              <span>Mã nguồn {{ repo.label }}</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+            </a>
+          }
+        </div>
+
+        <button
+          type="button"
+          (click)="closeDetails()"
+          class="px-4 py-2 rounded-lg bg-light-card dark:bg-dark-card border border-light-border dark:border-dark-border text-label-sm text-light-text dark:text-dark-text hover:border-mint-dark dark:hover:border-mint transition-colors cursor-pointer"
+        >
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+}

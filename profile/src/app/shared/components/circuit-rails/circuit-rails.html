@@ -1,0 +1,189 @@
+<div
+  aria-hidden="true"
+  class="circuit-rails pointer-events-none fixed inset-y-0 inset-x-0 z-[15] hidden xl:block overflow-hidden"
+>
+  <!-- Left Tech Circuit Rail -->
+  <aside class="circuit-rail circuit-rail--left fixed top-16 bottom-0 left-0 w-16 xl:w-24 2xl:w-40">
+    <svg
+      class="w-full h-full"
+      viewBox="0 0 140 1000"
+      preserveAspectRatio="xMinYMid slice"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <filter id="pulse-glow-left" x="-40%" y="-20%" width="180%" height="140%">
+          <feGaussianBlur stdDeviation="2.8" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <linearGradient id="rail-grad-left" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.1" />
+          <stop offset="20%" stop-color="currentColor" stop-opacity="0.9" />
+          <stop offset="80%" stop-color="currentColor" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0.1" />
+        </linearGradient>
+      </defs>
+
+      <!-- Static Base Diagonal Circuit Traces -->
+      <g class="circuit-base" stroke="url(#rail-grad-left)" stroke-width="1.25" stroke-linecap="square">
+        <!-- Trace 1: Primary outer diagonal spine -->
+        <path d="M 18 0 V 140 L 52 174 V 330 L 24 358 V 520 L 60 556 V 710 L 22 748 V 1000" />
+        <!-- Trace 2: Mid-inner parallel diagonal trace -->
+        <path d="M 42 0 V 110 L 82 150 V 285 L 48 319 V 470 L 92 514 V 665 L 54 703 V 880 L 84 910 V 1000" />
+        <!-- Trace 3: Deep inner accent branch -->
+        <path d="M 74 40 V 105 L 108 139 V 245 L 78 275" />
+        <path d="M 92 370 L 66 396 V 458 L 112 504 V 618 L 80 650" />
+        <path d="M 54 760 L 98 804 V 872 L 72 898" />
+        <!-- Trace 4: Short outer edge tech ticks -->
+        <path d="M 8 220 L 32 244 V 300" />
+        <path d="M 8 600 L 38 630 V 690 L 16 712" />
+      </g>
+
+      <!-- Glowing Electric Current Pulses -->
+      <g filter="url(#pulse-glow-left)" stroke-linecap="round">
+        <!-- Pulse 1: Fast downward primary current -->
+        <path
+          class="circuit-pulse circuit-pulse--fast"
+          pathLength="1000"
+          d="M 18 0 V 140 L 52 174 V 330 L 24 358 V 520 L 60 556 V 710 L 22 748 V 1000"
+        />
+        <!-- Pulse 2: Medium downward secondary current -->
+        <path
+          class="circuit-pulse circuit-pulse--medium"
+          pathLength="1000"
+          d="M 42 0 V 110 L 82 150 V 285 L 48 319 V 470 L 92 514 V 665 L 54 703 V 880 L 84 910 V 1000"
+        />
+        <!-- Pulse 3: Reverse upward current on spine -->
+        <path
+          class="circuit-pulse circuit-pulse--reverse"
+          pathLength="1000"
+          d="M 18 0 V 140 L 52 174 V 330 L 24 358 V 520 L 60 556 V 710 L 22 748 V 1000"
+        />
+        <!-- Pulse 4: Inner branch bursts -->
+        <path
+          class="circuit-pulse circuit-pulse--branch-1"
+          pathLength="400"
+          d="M 74 40 V 105 L 108 139 V 245 L 78 275"
+        />
+        <path
+          class="circuit-pulse circuit-pulse--branch-2"
+          pathLength="400"
+          d="M 92 370 L 66 396 V 458 L 112 504 V 618 L 80 650"
+        />
+        <path
+          class="circuit-pulse circuit-pulse--branch-3"
+          pathLength="300"
+          d="M 54 760 L 98 804 V 872 L 72 898"
+        />
+      </g>
+
+      <!-- Circuit Nodes / Terminal Pads -->
+      <g class="circuit-nodes">
+        <circle cx="52" cy="174" r="3" class="node-core node-blink-1" />
+        <circle cx="82" cy="150" r="2.5" class="node-ring" />
+        <circle cx="78" cy="275" r="3.2" class="node-core node-blink-2" />
+        <circle cx="24" cy="358" r="2.5" class="node-ring" />
+        <circle cx="92" cy="370" r="3" class="node-core node-blink-3" />
+        <circle cx="92" cy="514" r="3.2" class="node-core node-blink-1" />
+        <circle cx="80" cy="650" r="3" class="node-ring" />
+        <circle cx="22" cy="748" r="3" class="node-core node-blink-2" />
+        <circle cx="72" cy="898" r="3.2" class="node-core node-blink-3" />
+        <!-- Tiny tech square solder pads -->
+        <rect x="71" y="37" width="6" height="6" class="node-pad" />
+        <rect x="5" y="217" width="6" height="6" class="node-pad" />
+        <rect x="5" y="597" width="6" height="6" class="node-pad" />
+      </g>
+    </svg>
+  </aside>
+
+  <!-- Right Tech Circuit Rail (Horizontally Mirrored + Offset Timing) -->
+  <aside class="circuit-rail circuit-rail--right fixed top-16 bottom-0 right-0 w-16 xl:w-24 2xl:w-40">
+    <svg
+      class="w-full h-full -scale-x-100"
+      viewBox="0 0 140 1000"
+      preserveAspectRatio="xMinYMid slice"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <filter id="pulse-glow-right" x="-40%" y="-20%" width="180%" height="140%">
+          <feGaussianBlur stdDeviation="2.8" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <linearGradient id="rail-grad-right" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.1" />
+          <stop offset="20%" stop-color="currentColor" stop-opacity="0.9" />
+          <stop offset="80%" stop-color="currentColor" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0.1" />
+        </linearGradient>
+      </defs>
+
+      <!-- Static Base Diagonal Circuit Traces -->
+      <g class="circuit-base" stroke="url(#rail-grad-right)" stroke-width="1.25" stroke-linecap="square">
+        <path d="M 18 0 V 185 L 56 223 V 380 L 26 410 V 585 L 62 621 V 775 L 24 813 V 1000" />
+        <path d="M 44 0 V 145 L 86 187 V 325 L 52 359 V 515 L 94 557 V 705 L 50 749 V 905 L 82 937 V 1000" />
+        <path d="M 76 75 V 142 L 110 176 V 280 L 82 308" />
+        <path d="M 90 420 L 64 446 V 510 L 108 554 V 660 L 76 692" />
+        <path d="M 50 795 L 96 841 V 908 L 70 934" />
+        <path d="M 8 275 L 34 301 V 360" />
+        <path d="M 8 665 L 38 695 V 755 L 16 777" />
+      </g>
+
+      <!-- Glowing Electric Current Pulses -->
+      <g filter="url(#pulse-glow-right)" stroke-linecap="round">
+        <path
+          class="circuit-pulse circuit-pulse--fast-offset"
+          pathLength="1000"
+          d="M 18 0 V 185 L 56 223 V 380 L 26 410 V 585 L 62 621 V 775 L 24 813 V 1000"
+        />
+        <path
+          class="circuit-pulse circuit-pulse--medium-offset"
+          pathLength="1000"
+          d="M 44 0 V 145 L 86 187 V 325 L 52 359 V 515 L 94 557 V 705 L 50 749 V 905 L 82 937 V 1000"
+        />
+        <path
+          class="circuit-pulse circuit-pulse--reverse-offset"
+          pathLength="1000"
+          d="M 44 0 V 145 L 86 187 V 325 L 52 359 V 515 L 94 557 V 705 L 50 749 V 905 L 82 937 V 1000"
+        />
+        <path
+          class="circuit-pulse circuit-pulse--branch-2"
+          pathLength="400"
+          d="M 76 75 V 142 L 110 176 V 280 L 82 308"
+        />
+        <path
+          class="circuit-pulse circuit-pulse--branch-1"
+          pathLength="400"
+          d="M 90 420 L 64 446 V 510 L 108 554 V 660 L 76 692"
+        />
+        <path
+          class="circuit-pulse circuit-pulse--branch-3"
+          pathLength="300"
+          d="M 50 795 L 96 841 V 908 L 70 934"
+        />
+      </g>
+
+      <!-- Circuit Nodes / Terminal Pads -->
+      <g class="circuit-nodes">
+        <circle cx="56" cy="223" r="3" class="node-core node-blink-2" />
+        <circle cx="86" cy="187" r="2.5" class="node-ring" />
+        <circle cx="82" cy="308" r="3.2" class="node-core node-blink-3" />
+        <circle cx="26" cy="410" r="2.5" class="node-ring" />
+        <circle cx="90" cy="420" r="3" class="node-core node-blink-1" />
+        <circle cx="94" cy="557" r="3.2" class="node-core node-blink-2" />
+        <circle cx="76" cy="692" r="3" class="node-ring" />
+        <circle cx="24" cy="813" r="3" class="node-core node-blink-3" />
+        <circle cx="70" cy="934" r="3.2" class="node-core node-blink-1" />
+        <rect x="73" y="72" width="6" height="6" class="node-pad" />
+        <rect x="5" y="272" width="6" height="6" class="node-pad" />
+        <rect x="5" y="662" width="6" height="6" class="node-pad" />
+      </g>
+    </svg>
+  </aside>
+</div>

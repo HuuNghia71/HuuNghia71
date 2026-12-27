@@ -1,0 +1,208 @@
+:host {
+  display: contents;
+}
+
+.circuit-rail {
+  color: #0f766e;
+  opacity: 0.72;
+  transition: opacity 0.3s ease, color 0.3s ease;
+
+  &--left {
+    -webkit-mask-image: linear-gradient(to right, black 55%, transparent 100%);
+    mask-image: linear-gradient(to right, black 55%, transparent 100%);
+  }
+
+  &--right {
+    -webkit-mask-image: linear-gradient(to left, black 55%, transparent 100%);
+    mask-image: linear-gradient(to left, black 55%, transparent 100%);
+  }
+}
+
+:host-context(.dark) .circuit-rail {
+  color: #2dd4bf;
+  opacity: 0.85;
+}
+
+.circuit-base {
+  opacity: 0.22;
+}
+
+:host-context(.dark) .circuit-base {
+  opacity: 0.19;
+}
+
+.circuit-pulse {
+  fill: none;
+  stroke: #14b8a6;
+  stroke-width: 2;
+  opacity: 0.9;
+
+  &--fast {
+    stroke-dasharray: 85 915;
+    animation: flowDown 5.4s linear infinite;
+  }
+
+  &--fast-offset {
+    stroke-dasharray: 90 910;
+    animation: flowDown 5.8s linear -2.1s infinite;
+  }
+
+  &--medium {
+    stroke-dasharray: 65 935;
+    stroke-width: 1.8;
+    animation: flowDown 7.6s linear -1.4s infinite;
+  }
+
+  &--medium-offset {
+    stroke-dasharray: 70 930;
+    stroke-width: 1.8;
+    animation: flowDown 7.2s linear -4.3s infinite;
+  }
+
+  &--reverse {
+    stroke-dasharray: 45 955;
+    stroke-width: 1.5;
+    opacity: 0.65;
+    animation: flowUp 8.8s linear -3.2s infinite;
+  }
+
+  &--reverse-offset {
+    stroke-dasharray: 48 952;
+    stroke-width: 1.5;
+    opacity: 0.65;
+    animation: flowUp 9.2s linear -1.6s infinite;
+  }
+
+  &--branch-1 {
+    stroke-dasharray: 42 358;
+    stroke-width: 1.75;
+    animation: flowBranchDown 4.6s ease-in-out -0.8s infinite;
+  }
+
+  &--branch-2 {
+    stroke-dasharray: 48 352;
+    stroke-width: 1.75;
+    animation: flowBranchDown 5.2s ease-in-out -2.6s infinite;
+  }
+
+  &--branch-3 {
+    stroke-dasharray: 36 264;
+    stroke-width: 1.75;
+    animation: flowBranchShort 4.2s ease-in-out -1.5s infinite;
+  }
+}
+
+:host-context(.dark) .circuit-pulse {
+  stroke: #34d399;
+}
+
+.node-core {
+  fill: #0f766e;
+  opacity: 0.7;
+}
+
+:host-context(.dark) .node-core {
+  fill: #2dd4bf;
+  opacity: 0.85;
+}
+
+.node-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  opacity: 0.45;
+}
+
+.node-pad {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  opacity: 0.35;
+}
+
+.node-blink-1 {
+  animation: nodePulse 3.2s ease-in-out infinite;
+}
+
+.node-blink-2 {
+  animation: nodePulse 3.8s ease-in-out -1.2s infinite;
+}
+
+.node-blink-3 {
+  animation: nodePulse 4.4s ease-in-out -2.5s infinite;
+}
+
+@keyframes flowDown {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes flowUp {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 1000;
+  }
+}
+
+@keyframes flowBranchDown {
+  0% {
+    stroke-dashoffset: 400;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes flowBranchShort {
+  0% {
+    stroke-dashoffset: 300;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes nodePulse {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circuit-pulse,
+  .node-blink-1,
+  .node-blink-2,
+  .node-blink-3 {
+    animation: none !important;
+  }
+
+  .circuit-pulse {
+    opacity: 0;
+  }
+}

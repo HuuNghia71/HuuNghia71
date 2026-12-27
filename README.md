@@ -2,7 +2,7 @@
 
 # Nguyen Huu Nghia
 
-**.NET Backend Developer Intern** &middot; `Saigon Technology University (STU)` &middot; `Ho Chi Minh City`
+**Software Developer Intern** &middot; `Saigon Technology University (STU)` &middot; `Ho Chi Minh City`
 
 [![Email](https://img.shields.io/badge/nghia30052004@gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:nghia30052004@gmail.com)
 [![GitHub](https://img.shields.io/badge/HuuNghia71-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/HuuNghia71)
@@ -18,10 +18,10 @@
 
 ```console
 huunghia@stu:~$ cat about.txt
-role       : .NET Backend Developer Intern
-education  : Software Engineering @ STU (Expected 12/2026)
-focus      : C#, ASP.NET Core 8.0, Microservices, SQL Server
-goal       : Grow into a professional .NET Backend Developer
+role       : Software Developer Intern
+education  : Software Engineering @ STU (Graduated 12/2026)
+focus      : C#, ASP.NET Core 8.0, Angular, Microservices, SQL Server
+goal       : Grow into a professional Full-Stack / .NET Developer
 strengths  : Fast learner · Problem solving · Teamwork
 ```
 
@@ -31,7 +31,7 @@ strengths  : Fast learner · Problem solving · Teamwork
 
 ## `$ stack`
 
-`Backend & DB` &nbsp;![C%23](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![ASP.NET Core 8](https://img.shields.io/badge/ASP.NET%20Core%208-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![Laravel](https://img.shields.io/badge/PHP%20%2F%20Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white) ![C%2B%2B](https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white) ![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+`Backend & DB` &nbsp;![C%23](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![ASP.NET Core 8](https://img.shields.io/badge/ASP.NET%20Core%208-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![C%2B%2B](https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white) ![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=flat-square) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 
 `Frontend` &nbsp;![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Angular](https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white) ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 
@@ -43,9 +43,9 @@ strengths  : Fast learner · Problem solving · Teamwork
 
 | Project | Summary | Key Tech |
 | :--- | :--- | :--- |
-| [**Pet Service Management**](https://github.com/HuuNghia71/DoAn_LuanVanTotNghiep) | Pet care web platform with AI symptom recognition | `Microservices` `JWT` `AI` `HTTP` |
-| [**6-Year Anniversary Web**](https://github.com/HuuNghia71/KyNiem6Nam) | Web app with JWT auth & automated CI/CD pipeline | `CI/CD` `JWT` `HTTP` `GitHub` |
-| [**Project Manager Desktop**](https://github.com/HuuNghia71/DoAnTTCN_QuanLyDuAn) | Desktop project tracking app built with MVP pattern | `MVP` `Bootstrap` `GitHub` |
+| **AURA CINEMA — Movie Booking**<br/><sub>[Backend](https://github.com/HuuNghia71/Backend_WebsiteDatveXemPhim) &middot; [Frontend](https://github.com/HuuNghia71/Frontend_WebsiteDatveXemPhim)</sub> | Real-time seat booking with 3D auditorium view, anti-overbooking locks, MoMo payment & QR E-Tickets | `ASP.NET Core 8` `Angular 21` `SignalR` `Three.js` `MoMo` |
+| **Pet Care Service Platform**<br/><sub>[Backend](https://github.com/HuuNghia71/DichVuChamSocThuCung_Backend) &middot; [Frontend](https://github.com/HuuNghia71/DichVuChamSocThuCung_Frontend)</sub> | 3-service Microservices platform for pet boarding, clinic & POS with browser AI behavior detection & barcode automation | `Microservices` `Angular 21` `TF.js / Pose / OCR` `JWT` |
+| [**Project & Task Management**](https://github.com/HuuNghia71/DoAnTTCN_QuanLyDuAn) | Team project & task management web app with auto on-time/late tracking & interactive FullCalendar schedule | `ASP.NET Core MVC` `EF Core` `SQL Server` `FullCalendar` |
 
 ---
 
@@ -67,5 +67,5 @@ strengths  : Fast learner · Problem solving · Teamwork
 </div>
 
 <div align="center">
-<sub>Open to .NET Backend Internship opportunities &middot; Last updated: November 2026</sub>
+<sub>Open to Software Developer Internship opportunities &middot; Last updated: December 2026</sub>
 </div>

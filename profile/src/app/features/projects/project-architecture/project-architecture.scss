@@ -1,0 +1,76 @@
+:host {
+  display: block;
+}
+
+.arch-grid {
+  background-image: radial-gradient(rgba(45, 212, 191, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.node-box {
+  fill: #182022;
+  stroke: #253331;
+  stroke-width: 1.2;
+  transition: stroke 0.25s ease;
+}
+
+.node-box--highlight {
+  fill: #152524;
+  stroke: rgba(45, 212, 191, 0.65);
+  stroke-width: 1.4;
+}
+
+.node-pill {
+  fill: #141c1d;
+  stroke: rgba(45, 212, 191, 0.35);
+  stroke-width: 1.1;
+}
+
+.node-title {
+  fill: #f1f5f5;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.node-sub {
+  fill: #94a3a3;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.8px;
+}
+
+.node-accent {
+  fill: #2dd4bf;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.8px;
+  font-weight: 600;
+}
+
+.flow-line {
+  stroke: #2dd4bf;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+  opacity: 0.78;
+  animation: dashFlow 2.2s linear infinite;
+}
+
+.flow-line--delay {
+  animation-delay: -0.8s;
+}
+
+.flow-line--slow {
+  animation-duration: 3s;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line {
+    animation: none;
+  }
+}
