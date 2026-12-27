@@ -20,6 +20,8 @@ export interface PersonalInfo {
   githubDisplay: string;
   portraitUrl: string;
   portraitAlt: string;
+  cvUrl: string;
+  cvFileName: string;
   availabilityLabel: string;
   heroSummary: string;
 }

@@ -25,6 +25,8 @@ export const PROFILE_DATA: ProfileData = {
     githubDisplay: 'github.com/HuuNghia71',
     portraitUrl: 'images/avatar_nghia.jpg',
     portraitAlt: 'Ảnh chân dung Nguyễn Hữu Nghĩa',
+    cvUrl: 'cv/CV_NguyenHuuNghia.pdf',
+    cvFileName: 'CV_NguyenHuuNghia.pdf',
     availabilityLabel: 'Sẵn sàng thực tập',
     heroSummary:
       'Kỹ sư Phần mềm tốt nghiệp ĐH Công nghệ Sài Gòn (STU) 12/2026, xây dựng ứng dụng web toàn diện với C# / ASP.NET Core 8.0, Angular, Microservices, SignalR Real-time và tích hợp AI.',

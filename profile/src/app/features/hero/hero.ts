@@ -20,4 +20,8 @@ export class HeroComponent {
   copyPhone(): void {
     this.toast.copyToClipboard(this.personal.phone, 'Số điện thoại');
   }
+
+  onDownloadCv(): void {
+    this.toast.show(`Đang tải xuống ${this.personal.cvFileName}...`, 'success');
+  }
 }
