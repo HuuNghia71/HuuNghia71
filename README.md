@@ -4,6 +4,7 @@
 
 **Software Developer Intern** &middot; `Saigon Technology University (STU)` &middot; `Ho Chi Minh City`
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-huunghia71.vercel.app-0F766E?style=flat-square&logo=vercel&logoColor=white)](https://huunghia71.vercel.app/)
 [![Email](https://img.shields.io/badge/nghia30052004@gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:nghia30052004@gmail.com)
 [![GitHub](https://img.shields.io/badge/HuuNghia71-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/HuuNghia71)
 [![Profile Views](https://komarev.com/ghpvc/?username=HuuNghia71&color=0e75b6&style=flat-square&label=Views)](https://github.com/HuuNghia71)
@@ -20,6 +21,7 @@
 huunghia@stu:~$ cat about.txt
 role       : Software Developer Intern
 education  : Software Engineering @ STU (Graduated 12/2026)
+portfolio  : https://huunghia71.vercel.app
 focus      : C#, ASP.NET Core 8.0, Angular, Microservices, SQL Server
 goal       : Grow into a professional Full-Stack / .NET Developer
 strengths  : Fast learner · Problem solving · Teamwork
