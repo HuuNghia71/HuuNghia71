@@ -47,7 +47,7 @@ export const PROFILE_DATA: ProfileData = {
     introSuffix:
       '), đã tốt nghiệp chuyên ngành Kỹ sư phần mềm tại Trường Đại học Công nghệ Sài Gòn (STU) vào tháng 12/2026. Trong ngắn hạn (2 tháng), tôi mong muốn áp dụng kiến thức C#, ASP.NET Core và Angular vào môi trường làm việc thực tế để tích lũy kinh nghiệm dự án.',
     longTerm:
-      'Mục tiêu dài hạn (6 tháng) là phát triển chuyên sâu để trở thành lập trình viên chuyên nghiệp, đóng góp giá trị bền vững cho công ty. Tôi có kinh nghiệm thực chiến với ASP.NET Core 8.0, SQL Server, MySQL, Angular, SignalR, Docker, Jenkins và quy trình CI/CD.',
+      'Mục tiêu dài hạn (6 tháng) là phát triển chuyên sâu để trở thành lập trình viên chuyên nghiệp, đóng góp giá trị bền vững cho công ty. Tôi có kinh nghiệm thực chiến với ASP.NET Core 8.0, SQL Server, MySQL, Angular, SignalR, Microservices và JWT.',
   },
   stats: [
     { value: '3+', label: 'Dự án tiêu biểu trên GitHub' },
@@ -62,7 +62,7 @@ export const PROFILE_DATA: ProfileData = {
     { icon: 'web', title: 'Angular & TypeScript', subtitle: 'Frontend Framework' },
     { icon: 'html', title: 'HTML, CSS & JS', subtitle: 'Frontend Core' },
     { icon: 'style', title: 'Bootstrap', subtitle: 'UI Component Library' },
-    { icon: 'deployed_code', title: 'Docker & Jenkins', subtitle: 'Container & CI/CD' },
+    { icon: 'hub', title: 'Microservices & JWT', subtitle: 'Architecture & Security' },
     { icon: 'commit', title: 'Git & GitHub', subtitle: 'Version Control' },
     { icon: 'api', title: 'Postman & Figma', subtitle: 'API Testing & UI' },
     { icon: 'account_tree', title: 'Visual Paradigm', subtitle: 'System Modeling' },
